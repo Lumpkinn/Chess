@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b0sjwl20vpbvu"]
+
+[ext_resource type="Script" uid="uid://c60tboi6l07fh" path="res://Scripts/cursor.gd" id="1_8pp82"]
+[ext_resource type="Texture2D" uid="uid://dppk2w71u4dml" path="res://Assets/icon.svg" id="2_i7fis"]
+
+[node name="Cursor" type="Node2D" unique_id=1118713044]
+script = ExtResource("1_8pp82")
+
+[node name="Timer" type="Timer" parent="." unique_id=1588738750]
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=357216972]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_i7fis")
