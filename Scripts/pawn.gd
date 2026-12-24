@@ -65,21 +65,24 @@ func legality():
 			return false
 		Global.PIECES.BISHOP:
 			print("Bishop")
-			if true:
+			if (finalpos.x - initpos.x) == (initpos.y - finalpos.y):
 				return true
 		Global.PIECES.ROOK:
 			#Rook movement code
 			if (initpos.x == finalpos.x and initpos.y != finalpos.y) or (initpos.y == finalpos.y and initpos.x != finalpos.x):
 				return true
 			return false
-		Global.PIECES.KING:
+		Global.PIECES.KING: 
 			print("King")
 			if abs(initpos.y - finalpos.y) == 1 or abs(initpos.x - finalpos.x == 1) or (abs(initpos.x - finalpos.x == 1) and abs(abs(initpos.y - finalpos.y == 1))) :
 				return true
 		Global.PIECES.QUEEN:
-			if true:
+			if (finalpos.x - initpos.x) == (finalpos.y - initpos.y):
+				return true
+			if ((initpos.x - finalpos.x != 0) && (initpos.y - finalpos.y == 0)) || ((initpos.x - finalpos.x == 0) && (initpos.y - finalpos.y != 0)):
 				return true
 			print("Queen")
+	return false
 
 
 
