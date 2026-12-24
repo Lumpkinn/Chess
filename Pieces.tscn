@@ -62,7 +62,11 @@ _data = {
 &"selected": SubResource("Animation_ulwj7")
 }
 
-[node name="Path2D" type="CharacterBody2D" unique_id=528960231]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v2jr1"]
+radius = 66.0
+height = 164.0
+
+[node name="Piece" type="CharacterBody2D" unique_id=528960231]
 script = ExtResource("1_mhbdt")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=89106963]
@@ -80,6 +84,9 @@ shape = SubResource("CapsuleShape2D_k5h4w")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1810071365]
 libraries/ = SubResource("AnimationLibrary_0kjrk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1857323871]
+shape = SubResource("CapsuleShape2D_v2jr1")
 
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

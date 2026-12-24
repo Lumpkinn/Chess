@@ -12,6 +12,9 @@ const size = Vector2(16*3,16*3)
 var moveRange: int 
 var selected
 
+var initpos:Vector2
+
+var finalpos:Vector2
 
 func _physics_process(delta: float) -> void:
 	if selected:
@@ -43,6 +46,40 @@ func setPiece(value: Global.PIECES):
 #TODO: Handle movement in grid. Make several different ways to handle it there, and then after that, check the piece type, and use the corresponding movement
 
 #handles piece selection
+func legality():
+	match pieceType:
+		Global.PIECES.PAWN:
+			#Pawn movement code
+			if abs(initpos.y - finalpos.y) == 1:
+				return true
+			
+			#Capturing
+			if abs(initpos.x - finalpos.x) == 1 and initpos.y - finalpos.y == 1:
+				return true
+				
+			return false
+		Global.PIECES.KNIGHT:
+			print("knight")
+			if (abs(initpos.x - finalpos.x) == 1 and abs(initpos.y - finalpos.y) == 2) or (abs(initpos.y - finalpos.y) == 1 and abs(initpos.x - finalpos.x) == 2):
+				return true
+			return false
+		Global.PIECES.BISHOP:
+			print("Bishop")
+			if true:
+				return true
+		Global.PIECES.ROOK:
+			#Rook movement code
+			if (initpos.x == finalpos.x and initpos.y != finalpos.y) or (initpos.y == finalpos.y and initpos.x != finalpos.x):
+				return true
+			return false
+		Global.PIECES.KING:
+			print("King")
+			if abs(initpos.y - finalpos.y) == 1 or abs(initpos.x - finalpos.x == 1) or (abs(initpos.x - finalpos.x == 1) and abs(abs(initpos.y - finalpos.y == 1))) :
+				return true
+		Global.PIECES.QUEEN:
+			if true:
+				return true
+			print("Queen")
 
 
 
@@ -50,7 +87,13 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 	print("exit")
 	animation.play("Idle")
 
-
+#Indicator for selected pieces. TODO: Place it behind, and mess around with scale
+func outline() -> void:
+	var outline = $Sprite2D.duplicate()
+	outline.scale += Vector2($Sprite2D.scale.x+.00002, $Sprite2D.scale.y+.00002)
+	outline.modulate= Color(0,1,.7)
+	$Sprite2D.add_child(outline)
+	
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	print("select")
@@ -60,7 +103,9 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		if Input.is_action_just_released("Move"):
 			return
 		print(str(self.pieceType) + "selected")
+		outline()
 		Global.SELECTED = self
 		selected = true
 		animation.play("selected")
+		
 		
