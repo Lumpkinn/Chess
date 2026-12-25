@@ -45,7 +45,7 @@ func setPiece(value: Global.PIECES):
 
 #TODO: Handle movement in grid. Make several different ways to handle it there, and then after that, check the piece type, and use the corresponding movement
 
-#handles piece selection
+#handles piece movement
 func legality():
 	match pieceType:
 		Global.PIECES.PAWN:
@@ -84,8 +84,6 @@ func legality():
 			print("Queen")
 	return false
 
-
-
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	print("exit")
 	animation.play("Idle")
@@ -99,6 +97,7 @@ func outline() -> void:
 	
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	var initpos = position
 	print("select")
 	if Input.is_action_pressed("ui_accept"):
 		print("input")
@@ -110,5 +109,5 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		Global.SELECTED = self
 		selected = true
 		animation.play("selected")
-		
+	var finalpos = position
 		
