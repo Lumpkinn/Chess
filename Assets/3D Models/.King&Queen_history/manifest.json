@@ -1,0 +1,18 @@
+{
+    "parent_file": "/home/lumpkinn/chessblem/Assets/3D Models/King&Queen.blend",
+    "versions": [
+        {
+            "id": "autosave",
+            "timestamp": "2026-12-25 15:48:10",
+            "note": "Auto Save",
+            "thumbnail": "autosave/thumbnail.png",
+            "blend": "autosave/snapshot.blend_snapshot",
+            "object_count": 2,
+            "file_size": 140751,
+            "is_protected": false,
+            "tag": "NONE"
+        }
+    ],
+    "schema_version": 1,
+    "project_uuid": "523ca075-31b6-4e23-932c-ebf6b498e33d"
+}

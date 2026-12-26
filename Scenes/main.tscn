@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cawgq2dsja1ft" path="res://Assets/super noise 13 - 512x512.png" id="2_kry3j"]
 [ext_resource type="Texture2D" uid="uid://7neekef7wj54" path="res://Assets/3D Models/textures/boardTiles.png" id="3_kry3j"]
 [ext_resource type="PackedScene" uid="uid://b0sjwl20vpbvu" path="res://Scenes/cursor.tscn" id="5_kry3j"]
-[ext_resource type="PackedScene" uid="uid://hnoxq6heepo4" path="res://Pieces.tscn" id="6_21xkr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2jr1"]
 shader = ExtResource("1_jjvhh")
@@ -50,7 +49,3 @@ tile_set = SubResource("TileSet_v2jr1")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=252648702]
 
 [node name="Cursor" parent="." unique_id=1118713044 instance=ExtResource("5_kry3j")]
-
-[node name="Path2D" parent="." unique_id=1925572780 instance=ExtResource("6_21xkr")]
-position = Vector2(-168, 167)
-scale = Vector2(0.25, 0.25)

@@ -67,6 +67,7 @@ radius = 66.0
 height = 164.0
 
 [node name="Piece" type="CharacterBody2D" unique_id=528960231]
+scale = Vector2(0.25, 0.25)
 script = ExtResource("1_mhbdt")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=89106963]

@@ -97,17 +97,17 @@ func outline() -> void:
 	
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	var initpos = position
-	print("select")
-	if Input.is_action_pressed("ui_accept"):
-		print("input")
-	if Input.is_action_pressed("Move"):
-		if Input.is_action_just_released("Move"):
-			return
-		print(str(self.pieceType) + "selected")
-		outline()
-		Global.SELECTED = self
-		selected = true
-		animation.play("selected")
-	var finalpos = position
-		
+		var initpos = position
+		if Input.is_action_pressed("ui_accept"):
+			print("input")
+		if Input.is_action_pressed("Move"):
+			if Input.is_action_just_released("Move"):
+				selected = false
+				return
+			print(str(self.pieceType) + "selected")
+			outline()
+			Global.SELECTED = self
+			selected = true
+			animation.play("selected")
+		var finalpos = position
+			

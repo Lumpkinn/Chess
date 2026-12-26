@@ -1,0 +1,18 @@
+{
+    "parent_file": "/home/lumpkinn/chessblem/Assets/3D Models/Bishop.blend",
+    "versions": [
+        {
+            "id": "autosave",
+            "timestamp": "2026-12-25 13:10:24",
+            "note": "Auto Save",
+            "thumbnail": "autosave/thumbnail.png",
+            "blend": "autosave/snapshot.blend_snapshot",
+            "object_count": 2,
+            "file_size": 145416,
+            "is_protected": false,
+            "tag": "NONE"
+        }
+    ],
+    "schema_version": 1,
+    "project_uuid": "14d66703-ea88-4041-a2f7-7b86c3f41079"
+}
