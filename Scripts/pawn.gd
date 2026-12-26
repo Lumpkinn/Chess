@@ -24,6 +24,9 @@ func _physics_process(delta: float) -> void:
 func setPieceType(type: Global.PIECES)-> void:
 	pieceType = type
 
+func setPieceTeam(type: Global.PLAYERCOLOR) -> void:
+	playercol = type
+
 #Postions will be handled on the board initializer
 func setPiece(value: Global.PIECES):
 	match value:
