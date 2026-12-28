@@ -9,7 +9,6 @@ const size = Vector2(16*3,16*3)
 #I need a function that'll handle what type of piece this is
 @export var pieceType = Global.PIECES
 @export var move:bool
-var moveRange: int 
 var selected
 
 var initpos:Vector2
@@ -32,19 +31,45 @@ func setPiece(value: Global.PIECES):
 	match value:
 		Global.PIECES.PAWN:
 			pieceType = Global.PIECES.PAWN
-			moveRange = 1
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/Pawn(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/Pawn(Black).png")
 			#set the new sprite
 		Global.PIECES.KNIGHT:
 			pieceType = Global.PIECES.KNIGHT
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/Knight(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/Knight(Black).png")
 			#Set the new sprite
 		Global.PIECES.BISHOP:
 			pieceType = Global.PIECES.KNIGHT
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/Bishop(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/Bishop(Black).png")
+	
 		Global.PIECES.ROOK:
 			pieceType = Global.PIECES.ROOK
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/rook(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/rook(Black).png")
+	
 		Global.PIECES.QUEEN:
 			pieceType = Global.PIECES.QUEEN
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/Queen(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/Queen(Black).png")
+	
 		Global.PIECES.KING:
 			pieceType = Global.PIECES.KING
+			if playercol == Global.PLAYERCOLOR.WHITE:
+				$Sprite2D.texture = load("res://Assets/King(White).png")
+			else:
+				$Sprite2D.texture = load("res://Assets/King(Black).png")
 
 #TODO: Handle movement in grid. Make several different ways to handle it there, and then after that, check the piece type, and use the corresponding movement
 #handles piece movement
