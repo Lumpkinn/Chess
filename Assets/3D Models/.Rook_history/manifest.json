@@ -1,0 +1,18 @@
+{
+    "parent_file": "/home/lumpkinn/chessblem/Assets/3D Models/Rook.blend",
+    "versions": [
+        {
+            "id": "autosave",
+            "timestamp": "2026-12-27 15:45:26",
+            "note": "Auto Save",
+            "thumbnail": "autosave/thumbnail.png",
+            "blend": "autosave/snapshot.blend_snapshot",
+            "object_count": 1,
+            "file_size": 126920,
+            "is_protected": false,
+            "tag": "NONE"
+        }
+    ],
+    "schema_version": 1,
+    "project_uuid": "614c63d2-9f9d-469f-a5b2-0b79aedca62f"
+}

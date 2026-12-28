@@ -1,0 +1,18 @@
+{
+    "parent_file": "/home/lumpkinn/chessblem/Assets/3D Models/Knight.blend",
+    "versions": [
+        {
+            "id": "autosave",
+            "timestamp": "2026-12-27 03:23:14",
+            "note": "Auto Save",
+            "thumbnail": "autosave/thumbnail.png",
+            "blend": "autosave/snapshot.blend_snapshot",
+            "object_count": 4,
+            "file_size": 142105,
+            "is_protected": false,
+            "tag": "NONE"
+        }
+    ],
+    "schema_version": 1,
+    "project_uuid": "03a90095-1553-4a9d-a079-de2ef62ec222"
+}

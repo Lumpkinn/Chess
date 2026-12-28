@@ -1,0 +1,18 @@
+{
+    "parent_file": "/home/lumpkinn/chessblem/Assets/3D Models/Pawn.blend",
+    "versions": [
+        {
+            "id": "autosave",
+            "timestamp": "2026-12-27 16:12:01",
+            "note": "Auto Save",
+            "thumbnail": "autosave/thumbnail.png",
+            "blend": "autosave/snapshot.blend_snapshot",
+            "object_count": 5,
+            "file_size": 178235,
+            "is_protected": false,
+            "tag": "NONE"
+        }
+    ],
+    "schema_version": 1,
+    "project_uuid": "8095abf1-90d4-46e4-80b5-793a09704a08"
+}
