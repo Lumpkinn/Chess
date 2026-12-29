@@ -1,22 +1,42 @@
 extends Node2D
 
-@export var pieces = []
-@export var piecesscene = preload("res://Pieces.tscn")
-@export var p1kingpos: Vector2
-@export var p2kingpos: Vector2
+#make an array of all of the types, and then iterate through them while you call the create piece function
+var pieceOrder = [Global.PIECES.ROOK, Global.PIECES.KNIGHT, Global.PIECES.BISHOP, Global.PIECES.QUEEN ,Global.PIECES.KING, Global.PIECES.BISHOP ,Global.PIECES.KNIGHT, Global.PIECES.ROOK]
+var row = 167
+#TODO: get the rest of the positions, and organize everything
 
-const SIZE = 33
-# Called when the node enters the scene tree for the first time.
+var team = Global.PLAYERCOLOR.WHITE
 
 func _ready() -> void:
-	pass # Replace with function body.
+	#Initializing all of the pieces, putting them in the correct positon
+	for i in range(8):
+		createPiece(pieceOrder[i],Vector2(-168+(48*i),row))
+	#Pawns
+	row = row - 48
+	for num in range (8):
+		#Make sure that the pawns are on the next rank
+		createPiece(Global.PIECES.PAWN, Vector2(-168+(48*num), row))
 
-func drawboard():
-	pass
+	#Organizing for black pieces.
+	team = Global.PLAYERCOLOR.BLACK
+	pieceOrder[3] = pieceOrder[4]
+	pieceOrder[4] = Global.PIECES.QUEEN
+	row = -215.0 + 48
+	#Adding in pieces again
+	for i in range(8):
+		createPiece(pieceOrder[i],Vector2(-168+48*i, row))
+	row = row + 48
+	for num in range (8):
+		
+		#Make sure that the pawns are on the next rank
+		createPiece(Global.PIECES.PAWN, Vector2(-168+48*num, row))
 
-func setUpBoard():
-	pass
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func draw_cell(x,y):
-	pass
+#Add a new piece to the board
+func createPiece(type: Global.PIECES, piecePos: Vector2):
+	var piece = preload("res://Pieces.tscn")
+	var instance = piece.instantiate()
+	add_child(instance)
+	instance.setPieceType(type)
+	instance.setPieceTeam(team)
+	instance.setPiece(type)
+	instance.position = piecePos

@@ -1,7 +1,5 @@
 extends Node2D
-@onready var sprite = $Path2D/Sprite2D
 @onready var animation = $AnimationPlayer
-@onready var pathFollow = $PathFollow2D
 const size = Vector2(16*3,16*3)
 
 @export var playercol = Global.PLAYERCOLOR
@@ -32,6 +30,7 @@ func setPiece(value: Global.PIECES):
 		Global.PIECES.PAWN:
 			pieceType = Global.PIECES.PAWN
 			if playercol == Global.PLAYERCOLOR.WHITE:
+				print("?")
 				$Sprite2D.texture = load("res://Assets/Pawn(White).png")
 			else:
 				$Sprite2D.texture = load("res://Assets/Pawn(Black).png")
@@ -44,7 +43,7 @@ func setPiece(value: Global.PIECES):
 				$Sprite2D.texture = load("res://Assets/Knight(Black).png")
 			#Set the new sprite
 		Global.PIECES.BISHOP:
-			pieceType = Global.PIECES.KNIGHT
+			pieceType = Global.PIECES.BISHOP
 			if playercol == Global.PLAYERCOLOR.WHITE:
 				$Sprite2D.texture = load("res://Assets/Bishop(White).png")
 			else:
@@ -71,42 +70,47 @@ func setPiece(value: Global.PIECES):
 			else:
 				$Sprite2D.texture = load("res://Assets/King(Black).png")
 
-#TODO: Handle movement in grid. Make several different ways to handle it there, and then after that, check the piece type, and use the corresponding movement
+#TODO: Modulo to get it i
 #handles piece movement
+
 func legality() -> bool:
+	initpos = position
 	match pieceType:
 		Global.PIECES.PAWN:
 			#Pawn movement code
-			if abs(initpos.y - pseudopos.y) == 1:
+			print(abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48)))
+			print("inital")
+			print(initpos)
+			print("pseudo")
+			print(pseudopos)
+			if (abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48)) == 24) and (initpos.x == pseudopos.x):
 				return true
-			
 			#Capturing
-			if abs(initpos.x - pseudopos.x) == 1 and initpos.y - pseudopos.y == 1:
+			if abs( (int(initpos.x) % 48) - (int(pseudopos.x) % 48)) == 1 and abs( (int(initpos.y) % 48) - (int(pseudopos.y) % 48) == 1):
 				return true
-				
 			return false
 		Global.PIECES.KNIGHT:
 			print("knight")
-			if (abs(initpos.x - pseudopos.x) == 1 and abs(initpos.y - pseudopos.y) == 2) or (abs(initpos.y - pseudopos.y) == 1 and abs(initpos.x - pseudopos.x) == 2):
+			if (abs((int(initpos.x) % 48) - (int(pseudopos.x) % 48)) == 1 and abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48)) == 2) or (abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48)) == 1 and abs((int(initpos.x) % 48) - (int(pseudopos.x) % 48)) == 2):
 				return true
 			return false
 		Global.PIECES.BISHOP:
 			print("Bishop")
-			if (pseudopos.x - initpos.x) == (initpos.y - pseudopos.y):
+			if ((int(pseudopos.x) % 48) - (int(initpos.x) % 48)) == ((int(initpos.y) % 48) - (int(pseudopos.y) % 48)):
 				return true
 		Global.PIECES.ROOK:
 			#Rook movement code
-			if (initpos.x == pseudopos.x and initpos.y != pseudopos.y) or (initpos.y == pseudopos.y and initpos.x != pseudopos.x):
+			if ((int(initpos.x) % 48) == (int(pseudopos.x) % 48) and (int(initpos.y) % 48) != (int(pseudopos.y) % 48)) or ((int(initpos.y) % 48) == (int(pseudopos.y) % 48) and (int(initpos.x) % 48) != (int(pseudopos.x) % 48)):
 				return true
 			return false
 		Global.PIECES.KING: 
 			print("King")
-			if abs(initpos.y - pseudopos.y) == 1 or abs(initpos.x - pseudopos.x == 1) or (abs(initpos.x - pseudopos.x == 1) and abs(abs(initpos.y - pseudopos.y == 1))) :
+			if abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48)) == 1 or abs((int(initpos.x) % 48) - (int(pseudopos.x) % 48) == 1) or (abs((int(initpos.x) % 48) - (int(pseudopos.x) % 48) == 1) and abs(abs((int(initpos.y) % 48) - (int(pseudopos.y) % 48) == 1))) :
 				return true
 		Global.PIECES.QUEEN:
-			if (pseudopos.x - initpos.x) == (pseudopos.y - initpos.y):
+			if ((int(pseudopos.x) % 48) - (int(initpos.x) % 48)) == ((int(pseudopos.y) % 48) - (int(initpos.y) % 48)):
 				return true
-			if ((initpos.x - pseudopos.x != 0) && (initpos.y - pseudopos.y == 0)) || ((initpos.x - pseudopos.x == 0) && (initpos.y - pseudopos.y != 0)):
+			if (((int(initpos.x) % 48) - (int(pseudopos.x) % 48) != 0) && ((int(initpos.y) % 48) - (int(pseudopos.y) % 48) == 0)) || (((int(initpos.x) % 48) - (int(pseudopos.x) % 48) == 0) && ((int(initpos.y) % 48) - (int(pseudopos.y) % 48) != 0)):
 				return true
 			print("Queen")
 	return false
@@ -123,16 +127,19 @@ func outline() -> void:
 #Selecting position will be done by rightclicking
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	var initpos = position
 	if Input.is_action_just_pressed("ui_accept"):
 		print("input")
+		print(initpos)
 	if Input.is_action_pressed("Move"):
 		selected = true
 	if Input.is_action_pressed("Lock In"):
 		pseudopos = position
-		if (not position < Vector2(-168,167)) or (not position < Vector2(168, -167)) and legality():
+		print(legality())
+		if (position.x > 216)  or (position.y > -216) and legality():
 			var finalpos = position
-		selected = false
+			print("Locked")
+			selected = false
+	print(position)
 	outline()
 	Global.SELECTED = self
 	#selected = true

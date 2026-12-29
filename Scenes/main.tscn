@@ -1,14 +1,16 @@
 [gd_scene format=4 uid="uid://bcno3gpicyqww"]
 
-[ext_resource type="Script" uid="uid://jj0hil7q8vuj" path="res://Scenes/main.gd" id="1_21xkr"]
-[ext_resource type="Shader" uid="uid://7jrqnp7t5wy6" path="res://Scenes/Background.gdshader" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://jj0hil7q8vuj" path="res://Scripts/main.gd" id="1_21xkr"]
+[ext_resource type="Shader" uid="uid://7jrqnp7t5wy6" path="res://Scripts/Background.gdshader" id="1_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://cawgq2dsja1ft" path="res://Assets/super noise 13 - 512x512.png" id="2_kry3j"]
 [ext_resource type="Texture2D" uid="uid://7neekef7wj54" path="res://Assets/3D Models/textures/boardTiles.png" id="3_kry3j"]
 [ext_resource type="PackedScene" uid="uid://b0sjwl20vpbvu" path="res://Scenes/cursor.tscn" id="5_kry3j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2jr1"]
 shader = ExtResource("1_jjvhh")
-shader_parameter/aspect_ratio = 0.5
+shader_parameter/watercol = Color(0.04, 0.4, 0.65, 1)
+shader_parameter/wavecol = Color(0.25, 0.75, 0.85, 1)
+shader_parameter/foam = Color(0.7, 0.9, 1, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
 texture = ExtResource("3_kry3j")
